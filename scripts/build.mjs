@@ -20,7 +20,7 @@ function page(path, title, desc, body, og, app = false) {
 }
 async function write(p, s) { const f = 'docs/' + p; await mkdir(f.slice(0, f.lastIndexOf('/')), { recursive: true }); await writeFile(f, s); }
 await mkdir('docs', { recursive: true }); for (const f of await readdir('docs')) if (f !== 'og') await rm('docs/' + f, { recursive: true });
-for (const f of ['app.css', 'app.js', 'match.js']) await cp('src/' + f, 'docs/' + f);
+for (const f of ['app.css', 'app.js', 'match.js', 'scan.js']) await cp('src/' + f, 'docs/' + f);
 const H = D.headline; const hero = PRO[0]; const names = PRO.map((p) => `<li><a href="%R%p/${p.id}/"><span>${p.ko}<br><span class="dim" lang="ja">${p.ja}</span></span><span>${hits(p).includes('aiau') ? '두고 오기' : '세관에 묻기'}</span></a></li>`).join('');
 await page('', '뺏길 약: 일본 약 성분표를 찍으면 한국에 못 들고 올 성분을 찾습니다', `일본 약국 선반 앞에서 성분표를 찍으세요. AI가 추천한 두통약 답 ${H.total}편 중 ${H.named}편에 한국 향정신성 성분이 든 약이 있었습니다.`,
 `<h1>일본 약 성분표를 찍으면 한국에 못 들고 올 성분을 찾습니다</h1><label class="shoot">성분표 찍기<input id="cam" type="file" accept="image/*" capture="environment"></label><p class="dim">상자 뒷면의 <span lang="ja">成分</span> 칸을 찍으세요. 사진은 휴대폰 밖으로 나가지 않습니다.</p><section id="out" aria-live="polite"></section>
