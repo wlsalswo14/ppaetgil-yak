@@ -4,6 +4,12 @@
 
 https://wlsalswo14.github.io/ppaetgil-yak/
 
+시연 영상: https://www.youtube.com/watch?v=4fV3vrrT5do
+
+![휴대폰 390px 화면: 첫 화면, 판정, 약사에게 보여줄 문장, 성분표, 약 페이지](screens.png)
+
+너비 320, 390, 1280px에서 옆으로 넘치는 화면이 없는 것을 확인했습니다. 색은 검정, 흰색, 빨강 하나이고 빨강은 걸리는 성분에만 씁니다.
+
 ## 데이터에서 찾은 것
 
 GenRank.com 일본 지수의 건강 제품 질문 38개, AI 답 216편을 셌습니다. (2026년 11월 29일 주 측정)
