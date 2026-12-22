@@ -14,26 +14,34 @@ async function get(path, q) {
   }
   throw new Error(`${path}: 한도에 계속 걸립니다.`);
 }
+const saveStatus = (o) => writeFile('data/status.json', JSON.stringify({ checked: new Date().toISOString(), ...o }));
+process.on('uncaughtException', async (err) => { console.error(err.message); await saveStatus({ ok: false, error: err.message }); process.exit(1); });
 const { questions } = await get('/categories/products-health/questions', { limit: 200 });
 const slugs = questions.filter((q) => (q.status ?? 'active') === 'active').map((q) => q.slug);
 const batches = []; for (let i = 0; i < slugs.length; i += 40) batches.push(slugs.slice(i, i + 40));
 const results = (await Promise.all(batches.map((b) => get('/questions/results', { slugs: b.join(',') })))).flatMap((d) => d.results);
-const answers = results.flatMap((q) => q.responses.filter((r) => r.response_text).map((r) => ({ slug: q.question.slug, model: q.models.find((m) => m.model_id === r.model_id)?.name ?? r.model_id, text: r.response_text })));
+const answers = results.flatMap((q) => q.responses.filter((r) => r.response_text).map((r) => ({ slug: q.question.slug, model: q.models.find((m) => m.model_id === r.model_id)?.name ?? r.model_id, text: r.response_text, names: (r.entities ?? []).map((x) => x.name) })));
 const hit = (re, t) => new RegExp(re).test(t);
+// 답 원문에 이름이 있거나, GenRank.com이 그 답에서 그 약을 뽑았으면 말한 것으로 센다
+const says = (p, a) => hit(p.re, a.text) || a.names.some((n) => hit(p.re, n));
 const quote = (re, t) => { const line = t.split('\n').find((l) => hit(re, l)) ?? ''; const c = line.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*#|]+/g, ' ').replace(/\s*\[\d+\]/g, '').replace(/\s+/g, ' ').trim(); const at = c.search(new RegExp(re)); const s = Math.max(0, at - 20); return (s ? '…' : '') + c.slice(s, s + 110) + (c.length > s + 110 ? '…' : ''); };
 const out = {
   week: results.map((r) => r.week_start).sort().at(-1), fetched: new Date().toISOString().slice(0, 10), questionCount: results.length, answerCount: answers.length,
   ingredients: Object.fromEntries(INGREDIENTS.map((i) => [i.id, answers.filter((a) => a.text.includes(i.ja)).length])),
   questions: results.map((q) => ({ slug: q.question.slug, text: q.question.text, category: q.question.categories[0], week: q.week_start, answers: answers.filter((a) => a.slug === q.question.slug).length })),
   products: Object.fromEntries(PRODUCTS.map((p) => {
-    const by = answers.filter((a) => hit(p.re, a.text));
-    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: quote(p.re, a.text) })), partsSaid: p.parts.map(([ja]) => by.filter((a) => a.text.includes(ja.replace(/^dl-|^L-/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
+    const by = answers.filter((a) => says(p, a));
+    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => a.text.includes(ja.replace(/^dl-|^L-/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
   })),
 };
+// 시판약 질문의 답에 나온 약 이름 전부. 성분을 확인한 약과 안 한 약을 화면에서 나눈다.
+const med = new Map();
+for (const q of results.filter((r) => r.question.categories.includes('products-health-otc'))) for (const r of q.responses) for (const x of r.entities ?? []) { const m = med.get(x.id) ?? { name: x.name, slug: x.slug, answers: 0, questions: [] }; m.answers++; if (!m.questions.includes(q.question.slug)) m.questions.push(q.question.slug); med.set(x.id, m); }
+out.named = [...med.values()].sort((a, b) => b.answers - a.answers).map((m) => ({ ...m, product: PRODUCTS.find((p) => hit(p.re, m.name))?.id ?? null }));
 const head = answers.filter((a) => a.slug === 'health-otc-best-pain-relief-ja');
 const aiau = PRODUCTS.filter((p) => p.parts.some(([j]) => j === INGREDIENTS[0].ja));
-out.headline = { total: head.length, named: head.filter((a) => aiau.some((p) => hit(p.re, a.text))).length, said: head.filter((a) => a.text.includes(INGREDIENTS[0].ja)).length };
+out.headline = { total: head.length, named: head.filter((a) => aiau.some((p) => says(p, a))).length, said: head.filter((a) => a.text.includes(INGREDIENTS[0].ja)).length };
 await mkdir('data', { recursive: true });
 const prev = await readFile('data/answers.json', 'utf8').catch(() => '');
-await writeFile('data/answers.json', JSON.stringify(out, null, 1));
+await writeFile('data/answers.json', JSON.stringify(out, null, 1)); await saveStatus({ ok: true, week: out.week });
 console.log(out.week, out.questionCount, '질문', out.answerCount, '답', out.headline, out.ingredients, prev ? '갱신' : '새로 저장');

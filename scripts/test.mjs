@@ -6,4 +6,6 @@ assert.equal(ids('イブプロフェン アセトアミノフェン 無水カフ
 assert.equal(ids('알릴이소프로필아세틸우레아 60mg'), 'aiau');
 assert.deepEqual(findProducts('이브퀵 두통약 DX 두 통', PRODUCTS).map((p) => p.id), ['eve-quick-dx']); assert.deepEqual(findProducts('イブA錠EX', PRODUCTS).map((p) => p.id).includes('eve-a-ex'), true);
 assert.equal(readable('안녕하세요'), false); assert.equal(readable('成分 イブプロフェン 200mg 無水カフェイン 80mg 添加物 セルロース タルク'), true);
+import { ics } from '../src/bag.js';
+const cal = ics({ date: '2027-01-01', items: [{ name: '이브, 두 통', state: 'stop' }] }, 'https://x/'); assert.match(cal, /DTSTART:20261231T200000/); assert.match(cal, /이브\\, 두 통: 두고 오기/);
 console.log('맞춤 시험 통과');

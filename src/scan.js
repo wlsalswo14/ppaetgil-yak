@@ -27,8 +27,15 @@ export function skew(c) {
   for (let y = 0; y < s.height; y++) for (let i = 0; i < s.width; i++) { const v = 255 - a[(y * s.width + i) * 4]; if (v > 70) pts.push(i - s.width / 2, y - s.height / 2, v); }
   let best = 0, top = -1; for (let g = -15; g <= 15; g += 0.5) { const r = (g * Math.PI) / 180, si = Math.sin(r), co = Math.cos(r), rows = new Float64Array(1200); for (let i = 0; i < pts.length; i += 3) rows[Math.round(pts[i] * si + pts[i + 1] * co) + 600] += pts[i + 2]; let q = 0; for (let i = 1; i < 1200; i++) q += (rows[i] - rows[i - 1]) ** 2; if (q > top) { top = q; best = g; } } return best;
 }
-// read(canvas) → 글자. found(글자) → 찾았는지. 찾으면 바로 멈춘다.
+// read(canvas) → { text, lines }. found(글자) → 찾았는지. 찾으면 바로 멈추고, 그때 읽은 그림과 줄 위치를 함께 돌려준다.
 export async function passes(file, read, found, step) {
   const { first, second } = await clean(file); const a = skew(first); let all = ''; const plan = [() => turn(first, a), () => lean(turn(first, a), 0.32), () => lean(turn(first, a), -0.32), () => turn(first, a - 3), () => turn(first, a + 3), () => { const s = second(); return turn(s, skew(s)); }];
-  for (const [i, p] of plan.entries()) { step(i + 1, plan.length); all += '\n' + (await read(p())); if (found(all)) break; } return all;
+  for (const [i, p] of plan.entries()) { step(i + 1, plan.length); const c = p(), r = await read(c); all += '\n' + r.text; if (found(r.text)) return { text: all, canvas: c, lines: r.lines }; } return { text: all };
+}
+
+// 읽은 성분표에서 걸리는 줄만 빨갛게 칠해 잘라 낸다
+export function mark(c, boxes) {
+  const h = Math.max(...boxes.map((b) => b.y1 - b.y0)); const y0 = Math.max(0, Math.min(...boxes.map((b) => b.y0)) - h * 3.2), y1 = Math.min(c.height, Math.max(...boxes.map((b) => b.y1)) + h * 3.2);
+  const x0 = Math.max(0, Math.min(...boxes.map((b) => b.x0)) - h), x1 = Math.min(c.width, Math.max(Math.max(...boxes.map((b) => b.x1)) + h, x0 + h * 14)); const k = Math.max(1, 900 / (x1 - x0));
+  const o = canvas((x1 - x0) * k, (y1 - y0) * k), x = ctx(o); x.imageSmoothingQuality = 'high'; x.scale(k, k); x.translate(-x0, -y0); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ff5a45'; for (const b of boxes) x.fillRect(x0, b.y0 - h * 0.12, x1 - x0, b.y1 - b.y0 + h * 0.24); return o;
 }

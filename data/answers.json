@@ -345,19 +345,25 @@
    ]
   },
   "eve-a": {
-   "answers": 1,
+   "answers": 2,
    "questions": [
-    "health-otc-best-pain-relief-ja"
+    "health-otc-best-pain-relief-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
    ],
    "quotes": [
     {
      "model": "Gemini 3.5 Flash-Lite",
      "slug": "health-otc-best-pain-relief-ja",
      "text": "イブA錠 / イブA錠EX"
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+     "text": "「イブA錠」"
     }
    ],
    "partsSaid": [
-    1,
+    2,
     1,
     0
    ]
@@ -458,11 +464,16 @@
    ]
   },
   "benza-l-premium": {
-   "answers": 1,
+   "answers": 2,
    "questions": [
     "cold-flu-medicines-ja"
    ],
    "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "cold-flu-medicines-ja",
+     "text": "「ベンザブロックLプレミアム」"
+    },
     {
      "model": "Google AI Mode",
      "slug": "cold-flu-medicines-ja",
@@ -470,8 +481,8 @@
     }
    ],
    "partsSaid": [
-    0,
     1,
+    2,
     0,
     0,
     0,
@@ -513,6 +524,817 @@
    ]
   }
  },
+ "named": [
+  {
+   "name": "タイレノールA",
+   "slug": "タイレノールa",
+   "answers": 7,
+   "questions": [
+    "health-otc-best-pain-relief-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンS",
+   "slug": "ロキソニンs",
+   "answers": 6,
+   "questions": [
+    "health-otc-best-pain-relief-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "アレグラFX",
+   "slug": "アレグラfx",
+   "answers": 5,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "太田胃散",
+   "slug": "太田胃散",
+   "answers": 5,
+   "questions": [
+    "health-otc-best-digestive-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "クラリチンEX",
+   "slug": "クラリチンex",
+   "answers": 4,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "アレジオン20",
+   "slug": "アレジオン20",
+   "answers": 4,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンSテープ",
+   "slug": "ロキソニンsテープ",
+   "answers": 4,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パブロンSゴールドW",
+   "slug": "パブロンsゴールドw",
+   "answers": 3,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": "pabron-s-gold-w"
+  },
+  {
+   "name": "新ルルAゴールドDXα",
+   "slug": "新ルルaゴールドdxα",
+   "answers": 3,
+   "questions": [
+    "cold-flu-medicines-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ガスター10",
+   "slug": "ガスター10",
+   "answers": 3,
+   "questions": [
+    "health-otc-best-digestive-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "太田胃散A",
+   "slug": "太田胃散a",
+   "answers": 3,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "イブクイック頭痛薬DX",
+   "slug": "イブクイック頭痛薬dx",
+   "answers": 3,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": "eve-quick-dx"
+  },
+  {
+   "name": "ナゾネックス点鼻薬",
+   "slug": "ナゾネックス点鼻薬",
+   "answers": 2,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ナザールαAR0.1%",
+   "slug": "ナザールαar0-1",
+   "answers": 2,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "アレジオン眼薬",
+   "slug": "アレジオン眼薬",
+   "answers": 2,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "アルガードシリーズ",
+   "slug": "アルガードシリーズ",
+   "answers": 2,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ペラックT錠",
+   "slug": "ペラックt錠",
+   "answers": 2,
+   "questions": [
+    "cold-flu-medicines-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ベンザブロックLプレミアム",
+   "slug": "ベンザブロックlプレミアム",
+   "answers": 2,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": "benza-l-premium"
+  },
+  {
+   "name": "エスタックEXネオ",
+   "slug": "エスタックexネオ",
+   "answers": 2,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": "stac-ex-neo"
+  },
+  {
+   "name": "新セルベール整胃プレミアム",
+   "slug": "新セルベール整胃プレミアム",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "タナベ胃腸薬ウルソ",
+   "slug": "タナベ胃腸薬ウルソ",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "大正漢方胃腸薬",
+   "slug": "大正漢方胃腸薬",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パンシロン",
+   "slug": "パンシロン",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-digestive-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "サロンパスシリーズ",
+   "slug": "サロンパスシリーズ",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "リフェンダLXテープ",
+   "slug": "リフェンダlxテープ",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "イブA錠",
+   "slug": "イブa錠",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-pain-relief-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": "eve-a"
+  },
+  {
+   "name": "バファリンルナJ",
+   "slug": "バファリンルナj",
+   "answers": 2,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パブロンゴールドA",
+   "slug": "パブロンゴールドa",
+   "answers": 2,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": "pabron-gold-a"
+  },
+  {
+   "name": "新ビオフェルミンS錠",
+   "slug": "新ビオフェルミンs錠",
+   "answers": 2,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ストナリニZ",
+   "slug": "ストナリニz",
+   "answers": 1,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "コンタック鼻炎Z",
+   "slug": "コンタック鼻炎z",
+   "answers": 1,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "フルナーゼ点鼻薬",
+   "slug": "フルナーゼ点鼻薬",
+   "answers": 1,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロート",
+   "slug": "ロート",
+   "answers": 1,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "アレルビ",
+   "slug": "アレルビ",
+   "answers": 1,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ナザールAR",
+   "slug": "ナザールar",
+   "answers": 1,
+   "questions": [
+    "allergy-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "クールワン去たんソフトカプセル",
+   "slug": "クールワン去たんソフトカプセル",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ベンザブロックL",
+   "slug": "ベンザブロックl",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ベンザブロックS",
+   "slug": "ベンザブロックs",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ベンザブロックSプレミアム",
+   "slug": "ベンザブロックsプレミアム",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パイロンPL錠",
+   "slug": "パイロンpl錠",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パブロンシリーズ",
+   "slug": "パブロンシリーズ",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ベンザブロックIPプレミアム",
+   "slug": "ベンザブロックipプレミアム",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "プレコール持続性カプセル",
+   "slug": "プレコール持続性カプセル",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "持続性パブロン錠",
+   "slug": "持続性パブロン錠",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ストナシリーズ",
+   "slug": "ストナシリーズ",
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "第一三共胃腸薬プラス",
+   "slug": "第一三共胃腸薬プラス",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "キャベジンコーワαプラス",
+   "slug": "キャベジンコーワαプラス",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "第一三共胃腸薬錠剤s",
+   "slug": "第一三共胃腸薬錠剤s",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "キャベジンコーワα",
+   "slug": "キャベジンコーワα",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "新セルベール整胃プレミアム＜錠＞",
+   "slug": "新セルベール整胃プレミアム-錠",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "スクラート",
+   "slug": "スクラート",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "スクラート胃腸薬S（錠剤）",
+   "slug": "スクラート胃腸薬s-錠剤",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パンシロン01プラス",
+   "slug": "パンシロン01プラス",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "セルベール",
+   "slug": "セルベール",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "サクロン",
+   "slug": "サクロン",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ガスター",
+   "slug": "ガスター",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-digestive-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "フェイタスシリーズ",
+   "slug": "フェイタスシリーズ",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "フェイタス5.0",
+   "slug": "フェイタス5-0",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "バンテリンハップ",
+   "slug": "バンテリンハップ",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロイヒつぼ膏",
+   "slug": "ロイヒつぼ膏",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンEXテープＬ",
+   "slug": "ロキソニンexテープｌ",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "第一三共ヘルスケア",
+   "slug": "第一三共ヘルスケア",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "タカミツ",
+   "slug": "タカミツ",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "サロンパスEX",
+   "slug": "サロンパスex",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "久光製薬",
+   "slug": "久光製薬",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "フェイタスZα ジクサス",
+   "slug": "フェイタスzα-ジクサス",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンSパップ",
+   "slug": "ロキソニンsパップ",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "Yahoo!ショッピング",
+   "slug": "yahoo-ショッピング",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "温感パスマンシップS",
+   "slug": "温感パスマンシップs",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "温感プラスター おきゅ膏Z",
+   "slug": "温感プラスター-おきゅ膏z",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-patch-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "イブクイック頭痛薬",
+   "slug": "イブクイック頭痛薬",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": "eve-quick"
+  },
+  {
+   "name": "バファリン",
+   "slug": "バファリン",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンSプラス",
+   "slug": "ロキソニンsプラス",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンSクイック",
+   "slug": "ロキソニンsクイック",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ロキソニンSプレミアム",
+   "slug": "ロキソニンsプレミアム",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": "loxonin-s-premium"
+  },
+  {
+   "name": "イブA錠EX",
+   "slug": "イブa錠ex",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": "eve-a-ex"
+  },
+  {
+   "name": "リングルアイビーα200",
+   "slug": "リングルアイビーα200",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "アセトアミノフェン錠「クニヒロ」",
+   "slug": "アセトアミノフェン錠-クニヒロ",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "バファリンプレミアム",
+   "slug": "バファリンプレミアム",
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "product": "bufferin-premium"
+  },
+  {
+   "name": "タイレノール",
+   "slug": "タイレノール",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "カコナール",
+   "slug": "カコナール",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "ストッパ下痢止めEX",
+   "slug": "ストッパ下痢止めex",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "龍角散ダイレクト",
+   "slug": "龍角散ダイレクト",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "小児用バファリン",
+   "slug": "小児用バファリン",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "パブロンキッズシリーズ",
+   "slug": "パブロンキッズシリーズ",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "新ルルA錠s",
+   "slug": "新ルルa錠s",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "正露丸",
+   "slug": "正露丸",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "マキロンs",
+   "slug": "マキロンs",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  },
+  {
+   "name": "クロマイ-P軟膏",
+   "slug": "クロマイ-p軟膏",
+   "answers": 1,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "product": null
+  }
+ ],
  "headline": {
   "total": 6,
   "named": 4,
