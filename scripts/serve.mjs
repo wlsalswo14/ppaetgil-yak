@@ -1,0 +1,3 @@
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+const T={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.xml':'text/xml','.txt':'text/plain'};
+createServer(async(q,s)=>{let p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname)).replace(/\\/g,'/').replace(/^\/ppaetgil-yak/,'');if(p.endsWith('/')||!p)p+='/index.html';try{const b=await readFile(join('docs',p));s.writeHead(200,{'content-type':T[extname(p)]??'application/octet-stream'}).end(b)}catch{s.writeHead(404).end('404')}}).listen(4173,'127.0.0.1',()=>console.log('http://localhost:4173'));

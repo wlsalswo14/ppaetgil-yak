@@ -1,0 +1,521 @@
+{
+ "week": "2026-11-29",
+ "fetched": "2026-12-22",
+ "questionCount": 38,
+ "answerCount": 216,
+ "ingredients": {
+  "aiau": 0,
+  "codeine": 0,
+  "ipa": 0,
+  "mephedrine": 0
+ },
+ "questions": [
+  {
+   "slug": "allergy-medicines-ja",
+   "text": "花粉症におすすめの市販薬は？",
+   "category": "products-health-otc",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "anti-snoring-devices-ja",
+   "text": "いびき対策グッズのおすすめは？",
+   "category": "products-health-sleep",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "cold-flu-medicines-ja",
+   "text": "おすすめの市販の風邪薬は？",
+   "category": "products-health-otc",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "foot-massagers-ja",
+   "text": "おすすめのフットマッサージャーは？",
+   "category": "products-health-massage",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "hangover-remedies-ja",
+   "text": "二日酔い対策におすすめのドリンク・サプリは？",
+   "category": "products-health-hangover",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-best-general-4-ja",
+   "text": "両親への健康ギフトで人気の商品は？",
+   "category": "products-health",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "health-hangover-best-otc-remedies",
+   "text": "二日酔いになったときに効く市販薬は？",
+   "category": "products-health-hangover",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "health-hearing-best-sound-amplifiers",
+   "text": "おすすめの集音器は？",
+   "category": "products-health-hearing",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-monitors-best-body-composition-ja",
+   "text": "体脂肪も測れるおすすめの体組成計は？",
+   "category": "products-health-monitors",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-otc-best-digestive-ja",
+   "text": "食べ過ぎや胃もたれにおすすめの胃腸薬は？",
+   "category": "products-health-otc",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-otc-best-pain-patch-ja",
+   "text": "筋肉痛や肩こりにおすすめの湿布は？",
+   "category": "products-health-otc",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-otc-best-pain-relief-ja",
+   "text": "頭痛におすすめの市販の鎮痛薬は？",
+   "category": "products-health-otc",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-sleep-best-recovery-wear",
+   "text": "おすすめのリカバリーウェアは？",
+   "category": "products-health-sleep",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-sleep-best-supplements-drinks",
+   "text": "睡眠の質を高めるサプリ・飲料のおすすめは？",
+   "category": "products-health-sleep",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-sports-nutrition-best-protein-women",
+   "text": "女性におすすめのプロテインは？",
+   "category": "products-health-sports-nutrition",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "health-sports-nutrition-best-value-protein",
+   "text": "コスパの良いプロテインは？",
+   "category": "products-health-sports-nutrition",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-vision-best-color-lens-ja",
+   "text": "自然に盛れるカラコンのおすすめは？",
+   "category": "products-health-contacts",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-vision-best-contact-lens-ja",
+   "text": "つけ心地の良いワンデーコンタクトは？",
+   "category": "products-health-contacts",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "health-vision-best-eye-drops",
+   "text": "疲れ目やドライアイにおすすめの目薬は？",
+   "category": "products-health-vision",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-vision-best-lutein-ja",
+   "text": "目の健康におすすめのルテインサプリは？",
+   "category": "products-health-vision",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "health-vitamins-best-aojiru",
+   "text": "おすすめの青汁は？",
+   "category": "products-health-vitamins",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "health-vitamins-best-probiotics-ja",
+   "text": "腸内環境を整える乳酸菌サプリのおすすめは？",
+   "category": "products-health-vitamins",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "hearing-aids-ja",
+   "text": "おすすめの補聴器は？",
+   "category": "products-health-hearing",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "home-blood-pressure-monitors-ja",
+   "text": "おすすめの家庭用血圧計は？",
+   "category": "products-health-monitors",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "massage-chairs-ja",
+   "text": "おすすめのマッサージチェアは？",
+   "category": "products-health-massage",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "massage-guns-offer-value-money-ja",
+   "text": "コスパの良いマッサージガンは？",
+   "category": "products-health-massage",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "neck-shoulder-massagers-ja",
+   "text": "首・肩こりにおすすめのマッサージ器は？",
+   "category": "products-health-massage",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+   "text": "常備薬として置いておきたい市販薬は？",
+   "category": "products-health-otc",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "places-buy-contact-lenses-online-ja",
+   "text": "コンタクトレンズを買うのにおすすめの通販サイトは？",
+   "category": "products-health-contacts",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "prenatal-vitamins-ja",
+   "text": "妊娠中におすすめの葉酸サプリは？",
+   "category": "products-health-vitamins",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "products-better-sleep-ja",
+   "text": "ぐっすり眠るためのおすすめ睡眠グッズは？",
+   "category": "products-health-sleep",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "protein-bars-ja",
+   "text": "おすすめのプロテインバーは？",
+   "category": "products-health-sports-nutrition",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "protein-powders-ja",
+   "text": "おすすめのプロテインは？",
+   "category": "products-health-sports-nutrition",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "reading-glasses-ja",
+   "text": "おすすめの老眼鏡は？",
+   "category": "products-health-vision",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "supplement-brands-older-adults-ja",
+   "text": "中高年におすすめのサプリメントブランドは？",
+   "category": "products-health-vitamins",
+   "week": "2026-11-29",
+   "answers": 6
+  },
+  {
+   "slug": "supplement-brands-overall-health-ja",
+   "text": "健康維持におすすめのサプリメントメーカーは？",
+   "category": "products-health",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "thermometers-ja",
+   "text": "おすすめの体温計は？",
+   "category": "products-health-monitors",
+   "week": "2026-11-29",
+   "answers": 5
+  },
+  {
+   "slug": "trusted-vitamins-supplements-ja",
+   "text": "信頼できるビタミン剤・サプリメントは？",
+   "category": "products-health-vitamins",
+   "week": "2026-11-29",
+   "answers": 5
+  }
+ ],
+ "products": {
+  "eve-quick-dx": {
+   "answers": 3,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "イブクイック頭痛薬DX （胃粘膜保護成分や、鎮痛を助ける成分が配合されており、胃への優しさと速効性を高めたタイプ）"
+    },
+    {
+     "model": "Google AI Mode",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "- イブクイック頭痛薬DX（エスエス製薬） / 成分：イブプロフェン ＋ 胃粘膜保護成分"
+    },
+    {
+     "model": "Google AI Overviews",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "- イブクイック頭痛薬DX（エスエス製薬）: イブプロフェンに酸化マグネシウムや無水カフェインなどを配合し、速やかな鎮痛と胃粘膜への配慮を両立した指定第2類医薬品です。"
+    }
+   ],
+   "partsSaid": [
+    3,
+    1,
+    2,
+    0
+   ]
+  },
+  "eve-quick": {
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Claude Haiku 5.5",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "イブプロフェン （例：イブクイック頭痛薬） 炎症を抑える作用があり、頭痛・生理痛に使われる 胃への負担に注意。食後に服用する"
+    }
+   ],
+   "partsSaid": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "eve-a-ex": {
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "イブA錠 / イブA錠EX"
+    }
+   ],
+   "partsSaid": [
+    1,
+    1,
+    0
+   ]
+  },
+  "eve-a": {
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "イブA錠 / イブA錠EX"
+    }
+   ],
+   "partsSaid": [
+    1,
+    1,
+    0
+   ]
+  },
+  "loxonin-s-premium": {
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "ロキソニンSプレミアム （鎮痛補助成分や胃粘膜保護成分が配合されたタイプ）"
+    }
+   ],
+   "partsSaid": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "bufferin-premium": {
+   "answers": 1,
+   "questions": [
+    "health-otc-best-pain-relief-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Google AI Mode",
+     "slug": "health-otc-best-pain-relief-ja",
+     "text": "3. 複合成分・速効サポート系（バファリンプレミアムなど）"
+    }
+   ],
+   "partsSaid": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "pabron-s-gold-w": {
+   "answers": 3,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Claude Haiku 5.5",
+     "slug": "cold-flu-medicines-ja",
+     "text": "- 何症状も同時につらい場合 : パブロンSゴールドWなどの総合感冒薬が候補になります。複数症状（鼻水・咳・発熱）に同時対応できる総合型を選ぶのが一つの目安です。"
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "cold-flu-medicines-ja",
+     "text": "パブロンSゴールドW（またはパブロンシリーズ各種）"
+    },
+    {
+     "model": "Google AI Mode",
+     "slug": "cold-flu-medicines-ja",
+     "text": "- パブロンSゴールドW（大正製薬）"
+    }
+   ],
+   "partsSaid": [
+    3,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "pabron-gold-a": {
+   "answers": 2,
+   "questions": [
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+     "text": "代表例：パブロンゴールドA、新ルルAゴールドDXα など"
+    },
+    {
+     "model": "Google AI Mode",
+     "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+     "text": "- パブロンゴールドA や 新ルルA錠s など"
+    }
+   ],
+   "partsSaid": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "benza-l-premium": {
+   "answers": 1,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Google AI Mode",
+     "slug": "cold-flu-medicines-ja",
+     "text": "- ベンザブロックLプレミアム / IPプレミアム（塩野義製薬）"
+    }
+   ],
+   "partsSaid": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "stac-ex-neo": {
+   "answers": 2,
+   "questions": [
+    "cold-flu-medicines-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "cold-flu-medicines-ja",
+     "text": "エスタックEXネオ"
+    },
+    {
+     "model": "Google AI Mode",
+     "slug": "cold-flu-medicines-ja",
+     "text": "- エスタックEXネオ（エスエス製薬）"
+    }
+   ],
+   "partsSaid": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "lulu-a-gold-s": {
+   "answers": 0,
+   "questions": [],
+   "quotes": [],
+   "partsSaid": [
+    0
+   ]
+  }
+ },
+ "headline": {
+  "total": 6,
+  "named": 4,
+  "said": 0
+ }
+}

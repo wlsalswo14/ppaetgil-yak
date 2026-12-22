@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wlsalswo14.github.io/ppaetgil-yak/sitemap.xml
