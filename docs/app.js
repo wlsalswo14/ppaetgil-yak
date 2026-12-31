@@ -20,7 +20,7 @@ const ready = (async () => {
   finally { clearTimeout(slow); }
 })();
 const GR = 'https://www.genrank.com/ja-jp';
-const said = (n) => `<p>일본 AI 답 ${n.answers}편이 이 약을 말했습니다. <a href="${GR}/e/${encodeURIComponent(n.slug)}">GenRank.com에서 보기</a><span class="src"> ${day(answers.week)} 주 측정</span></p>`;
+const said = (n) => `<p>일본 AI 답 ${n.answers}개가 이 약을 말했습니다. <a href="${GR}/e/${encodeURIComponent(n.slug)}">GenRank.com에서 보기</a><span class="src"> ${day(answers.week)} 주 측정</span></p>`;
 const namedFor = (id) => answers?.named.filter((n) => n.product === id).sort((a, b) => b.answers - a.answers)[0];
 const lookup = (t) => { const k = fold(t).toLowerCase(); return k.length < 2 ? [] : (answers?.named ?? []).filter((n) => { if (n.product || clear.some((c) => c.ja === n.name)) return false; const m = fold(n.name).toLowerCase(); return m === k || (k.length > 3 && (m.includes(k) || k.includes(m))); }).slice(0, 4); };
 
@@ -37,7 +37,7 @@ async function judge(text, shot) {
   await Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
   if (!shot) { // 이름만 적었을 때: 딱 맞는 약 → 걸리지 않는 약 → 비슷한 이름 고르기
     const all = [...products, ...clear], ok = same(text, clear), exact = findProducts(text, products);
-    if (ok) { const n = answers?.named.find((x) => x.name === ok.ja); return show('', `<h2>${ok.ko}, 네 성분이 없습니다</h2><p>제조사 성분표의 유효 성분에 없습니다. 반입을 보장하는 말은 아닙니다. 이름이 비슷한 다른 약인지 상자 이름을 끝까지 보세요.</p>${n ? said(n) : ''}<p><a href="${root}p/${ok.id}/">${ok.ko} 성분표 보기</a></p>`); }
+    if (ok) { const n = answers?.named.find((x) => x.name === ok.ja); return show('', `<h2>${ok.ko}, 걸리는 네 가지 성분이 없습니다</h2><p>제조사 성분표의 유효 성분에 없습니다. 반입을 보장하는 말은 아닙니다. 이름이 비슷한 다른 약인지 상자 이름을 끝까지 보세요.</p>${n ? said(n) : ''}<p><a href="${root}p/${ok.id}/">${ok.ko} 성분표 보기</a></p>`); }
     const near = exact.length ? [] : candidates(text, all); if (near.length) return show('', `<h2>어느 약인가요?</h2><p>이름이 조금만 달라도 성분이 다릅니다. 상자 이름과 같은 것을 고르세요.</p><div class="pick">${near.map((p) => `<button type="button" data-name="${p.ko}"><span>${p.ko}</span><span lang="ja">${p.ja}</span></button>`).join('')}</div><p>여기 없으면 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>`);
   }
   const ps = findProducts(text, products); const ids = new Set(findIngredients(text, ingredients).map((i) => i.id)); ps.forEach((p) => p.hits.forEach((h) => ids.add(h)));
@@ -46,7 +46,7 @@ async function judge(text, shot) {
     const stop = found.some((i) => i.level === 'stop'); let pic;
     if (shot?.canvas) { const boxes = shot.lines.filter((l) => findIngredients(l.text, ingredients).length).map((l) => l.bbox); if (boxes.length) pic = mark(shot.canvas, boxes); }
     const ai = ps.map((p) => namedFor(p.id)).filter(Boolean); const total = answers?.otcCount;
-    show(stop ? 'stop' : 'ask', `<h2>${stop ? '한국에 가져오지 마세요' : '가져오기 전에 세관에 물어보세요'}</h2><ul>${found.map((i) => `<li><b lang="ja">${i.ja}</b><br>${i.ko}<br>${i.why} <a href="${root}i/${i.id}/">근거 보기</a></li>`).join('')}</ul>${ai.map(said).join('')}${total ? `<p>일본 시판약을 물은 AI 답 ${total}편 중 이 성분 이름을 적은 답은 ${Math.max(...found.map((i) => answers.ingredients[i.id]))}편입니다. <a href="${GR}/c/products-health-otc">GenRank.com 시판약</a><span class="src"> ${day(answers.week)} 주 측정</span></p>` : ''}${ps.map((p) => `<p><a href="${root}p/${p.id}/">${p.ko} 성분표와 AI 답 보기</a></p>`).join('')}<h3>지금 할 일</h3><p>이 성분이 없는 약으로 바꿔 달라고 하세요. 이미 샀다면 짐에 넣기 전에 관세청에 물어보세요.</p>${next}${swap(shelf.find((x) => x.id === ps[0]?.id)?.use ?? (stop ? 'head' : ''), instead, root)}${keep(ps[0]?.ko ?? '', stop ? 'stop' : 'ask')}`, pic);
+    show(stop ? 'stop' : 'ask', `<h2>${stop ? '한국에 가져오지 마세요' : '가져오기 전에 세관에 물어보세요'}</h2><ul>${found.map((i) => `<li><b lang="ja">${i.ja}</b><br>${i.ko}<br>${i.why} <a href="${root}i/${i.id}/">근거 보기</a></li>`).join('')}</ul>${ai.map(said).join('')}${total ? `<p>일본 시판약을 물은 AI 답 ${total}개 중 이 성분 이름을 적은 답은 ${Math.max(...found.map((i) => answers.ingredients[i.id]))}개입니다. <a href="${GR}/c/products-health-otc">GenRank.com 시판약</a><span class="src"> ${day(answers.week)} 주 측정</span></p>` : ''}${ps.map((p) => `<p><a href="${root}p/${p.id}/">${p.ko} 성분표와 AI 답 보기</a></p>`).join('')}<h3>지금 할 일</h3><p>이 성분이 없는 약으로 바꿔 달라고 하세요. 이미 샀다면 짐에 넣기 전에 관세청에 물어보세요.</p>${next}${swap(shelf.find((x) => x.id === ps[0]?.id)?.use ?? (stop ? 'head' : ''), instead, root)}${keep(ps[0]?.ko ?? '', stop ? 'stop' : 'ask')}`, pic);
   } else if (shot && !readable(text)) show('', '<h2>글자를 못 읽었습니다</h2><p>상자 뒷면에서 <b lang="ja">成分</b>이라고 적힌 칸만 화면에 꽉 차게 다시 찍어 주세요. 빛이 비치면 상자를 조금 기울이세요.</p>');
   else if (!shot) { const n = lookup(text); show('', n.length ? `<h2>AI는 말하지만, 성분은 아직 모릅니다</h2>${n.map((x) => `<h3 lang="ja">${esc(x.name)}</h3>${said(x)}`).join('')}<p>제조사 성분표를 확인하지 않은 약입니다. 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>${keep(n[0].name, 'look')}` : `<h2>모르는 약입니다</h2><p>이름만으로는 알 수 없습니다. 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>${keep(text.split('\n')[0].slice(0, 40), 'look')}`); }
   else show('', `<h2>못 찾았습니다. 상자를 직접 한 번 더 보세요</h2><p>안전하다는 뜻이 아닙니다. 사진에서 글자를 놓쳤을 수 있습니다. 아래 네 가지 글자가 상자에 있는지 눈으로 찾아보세요.</p><ul>${ingredients.map((i) => `<li lang="ja">${i.ja}</li>`).join('')}</ul>${next}${keep('', 'look')}`);

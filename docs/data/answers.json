@@ -281,6 +281,7 @@
  "products": {
   "eve-quick-dx": {
    "answers": 3,
+   "quiet": true,
    "questions": [
     "health-otc-best-pain-relief-ja"
    ],
@@ -310,6 +311,7 @@
   },
   "eve-quick": {
    "answers": 1,
+   "quiet": true,
    "questions": [
     "health-otc-best-pain-relief-ja"
    ],
@@ -329,6 +331,7 @@
   },
   "eve-a-ex": {
    "answers": 1,
+   "quiet": true,
    "questions": [
     "health-otc-best-pain-relief-ja"
    ],
@@ -347,6 +350,7 @@
   },
   "eve-a": {
    "answers": 2,
+   "quiet": true,
    "questions": [
     "health-otc-best-pain-relief-ja",
     "over-counter-medicines-family-medicine-cabinet-ja"
@@ -371,6 +375,7 @@
   },
   "loxonin-s-premium": {
    "answers": 1,
+   "quiet": true,
    "questions": [
     "health-otc-best-pain-relief-ja"
    ],
@@ -390,6 +395,7 @@
   },
   "bufferin-premium": {
    "answers": 1,
+   "quiet": true,
    "questions": [
     "health-otc-best-pain-relief-ja"
    ],
@@ -410,6 +416,7 @@
   },
   "pabron-s-gold-w": {
    "answers": 3,
+   "quiet": true,
    "questions": [
     "cold-flu-medicines-ja"
    ],
@@ -441,6 +448,7 @@
   },
   "pabron-gold-a": {
    "answers": 2,
+   "quiet": true,
    "questions": [
     "over-counter-medicines-family-medicine-cabinet-ja"
    ],
@@ -468,6 +476,7 @@
   },
   "benza-l-premium": {
    "answers": 2,
+   "quiet": true,
    "questions": [
     "cold-flu-medicines-ja"
    ],
@@ -495,6 +504,7 @@
   },
   "stac-ex-neo": {
    "answers": 2,
+   "quiet": true,
    "questions": [
     "cold-flu-medicines-ja"
    ],
@@ -523,6 +533,7 @@
   },
   "lulu-a-gold-s": {
    "answers": 0,
+   "quiet": true,
    "questions": [],
    "quotes": [],
    "partsSaid": [
@@ -680,15 +691,6 @@
    "product": null
   },
   {
-   "name": "アルガードシリーズ",
-   "slug": "アルガードシリーズ",
-   "answers": 2,
-   "questions": [
-    "allergy-medicines-ja"
-   ],
-   "product": null
-  },
-  {
    "name": "ペラックT錠",
    "slug": "ペラックt錠",
    "answers": 2,
@@ -750,15 +752,6 @@
    "questions": [
     "health-otc-best-digestive-ja",
     "over-counter-medicines-family-medicine-cabinet-ja"
-   ],
-   "product": null
-  },
-  {
-   "name": "サロンパスシリーズ",
-   "slug": "サロンパスシリーズ",
-   "answers": 2,
-   "questions": [
-    "health-otc-best-pain-patch-ja"
    ],
    "product": null
   },
@@ -836,15 +829,6 @@
    "product": null
   },
   {
-   "name": "ロート",
-   "slug": "ロート",
-   "answers": 1,
-   "questions": [
-    "allergy-medicines-ja"
-   ],
-   "product": null
-  },
-  {
    "name": "アレルビ",
    "slug": "アレルビ",
    "answers": 1,
@@ -908,15 +892,6 @@
    "product": null
   },
   {
-   "name": "パブロンシリーズ",
-   "slug": "パブロンシリーズ",
-   "answers": 1,
-   "questions": [
-    "cold-flu-medicines-ja"
-   ],
-   "product": null
-  },
-  {
    "name": "ベンザブロックIPプレミアム",
    "slug": "ベンザブロックipプレミアム",
    "answers": 1,
@@ -937,15 +912,6 @@
   {
    "name": "持続性パブロン錠",
    "slug": "持続性パブロン錠",
-   "answers": 1,
-   "questions": [
-    "cold-flu-medicines-ja"
-   ],
-   "product": null
-  },
-  {
-   "name": "ストナシリーズ",
-   "slug": "ストナシリーズ",
    "answers": 1,
    "questions": [
     "cold-flu-medicines-ja"
@@ -1052,15 +1018,6 @@
    "product": null
   },
   {
-   "name": "フェイタスシリーズ",
-   "slug": "フェイタスシリーズ",
-   "answers": 1,
-   "questions": [
-    "health-otc-best-pain-patch-ja"
-   ],
-   "product": null
-  },
-  {
    "name": "フェイタス5.0",
    "slug": "フェイタス5-0",
    "answers": 1,
@@ -1097,35 +1054,8 @@
    "product": null
   },
   {
-   "name": "第一三共ヘルスケア",
-   "slug": "第一三共ヘルスケア",
-   "answers": 1,
-   "questions": [
-    "health-otc-best-pain-patch-ja"
-   ],
-   "product": null
-  },
-  {
-   "name": "タカミツ",
-   "slug": "タカミツ",
-   "answers": 1,
-   "questions": [
-    "health-otc-best-pain-patch-ja"
-   ],
-   "product": null
-  },
-  {
    "name": "サロンパスEX",
    "slug": "サロンパスex",
-   "answers": 1,
-   "questions": [
-    "health-otc-best-pain-patch-ja"
-   ],
-   "product": null
-  },
-  {
-   "name": "久光製薬",
-   "slug": "久光製薬",
    "answers": 1,
    "questions": [
     "health-otc-best-pain-patch-ja"
@@ -1144,15 +1074,6 @@
   {
    "name": "ロキソニンSパップ",
    "slug": "ロキソニンsパップ",
-   "answers": 1,
-   "questions": [
-    "health-otc-best-pain-patch-ja"
-   ],
-   "product": null
-  },
-  {
-   "name": "Yahoo!ショッピング",
-   "slug": "yahoo-ショッピング",
    "answers": 1,
    "questions": [
     "health-otc-best-pain-patch-ja"
@@ -1297,15 +1218,6 @@
   {
    "name": "小児用バファリン",
    "slug": "小児用バファリン",
-   "answers": 1,
-   "questions": [
-    "over-counter-medicines-family-medicine-cabinet-ja"
-   ],
-   "product": null
-  },
-  {
-   "name": "パブロンキッズシリーズ",
-   "slug": "パブロンキッズシリーズ",
    "answers": 1,
    "questions": [
     "over-counter-medicines-family-medicine-cabinet-ja"

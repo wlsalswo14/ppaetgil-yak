@@ -37,12 +37,12 @@ const out = {
   questions: results.map((q) => ({ slug: q.question.slug, text: q.question.text, category: q.question.categories[0], week: q.week_start, answers: answers.filter((a) => a.slug === q.question.slug).length })),
   products: Object.fromEntries(PRODUCTS.map((p) => {
     const by = answers.filter((a) => says(p, a));
-    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => about(p, a.text).includes(ja.replace(/^dl-|^d-|^L-|^無水/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
+    return [p.id, { answers: by.length, quiet: !by.some((a) => INGREDIENTS.some((i) => p.parts.some(([j]) => j.includes(i.ja)) && a.text.includes(i.ja))), questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => about(p, a.text).includes(ja.replace(/^dl-|^d-|^L-|^無水/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
   })),
 };
-// 시판약 질문의 답에 나온 약 이름 전부. 성분을 확인한 약과 안 한 약을 화면에서 나눈다.
+// 시판약 질문의 답에 나온 약 이름. 회사, 가게, 제품군 이름은 뺀다. 성분을 확인한 약과 안 한 약을 화면에서 나눈다.
 const med = new Map();
-for (const q of results.filter((r) => r.question.categories.includes('products-health-otc'))) for (const r of q.responses) for (const x of r.entities ?? []) { const m = med.get(x.id) ?? { name: x.name, slug: x.slug, answers: 0, questions: [] }; m.answers++; if (!m.questions.includes(q.question.slug)) m.questions.push(q.question.slug); med.set(x.id, m); }
+for (const q of results.filter((r) => r.question.categories.includes('products-health-otc'))) for (const r of q.responses) for (const x of (r.entities ?? []).filter((x) => !/製薬$|ヘルスケア$|ショッピング|シリーズ$|^(ロート|タカミツ)$/.test(x.name))) { const m = med.get(x.id) ?? { name: x.name, slug: x.slug, answers: 0, questions: [] }; m.answers++; if (!m.questions.includes(q.question.slug)) m.questions.push(q.question.slug); med.set(x.id, m); }
 out.named = [...med.values()].sort((a, b) => b.answers - a.answers).map((m) => ({ ...m, product: PRODUCTS.find((p) => hit(p.re, m.name))?.id ?? null }));
 const head = answers.filter((a) => a.slug === 'health-otc-best-pain-relief-ja');
 const aiau = PRODUCTS.filter((p) => p.parts.some(([j]) => j === INGREDIENTS[0].ja));
