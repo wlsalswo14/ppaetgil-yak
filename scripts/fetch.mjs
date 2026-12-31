@@ -27,14 +27,17 @@ const answers = results.flatMap((q) => q.responses.filter((r) => r.response_text
 const hit = (re, t) => new RegExp(re).test(t);
 // 답 원문에 이름이 있거나, GenRank.com이 그 답에서 그 약을 뽑았으면 말한 것으로 센다
 const says = (p, a) => hit(p.re, a.text) || a.names.some((n) => hit(p.re, n));
+// 그 약을 말한 줄과, 바로 아래 더 들여 쓴 줄만 그 약에 대한 말로 본다. 답 전체에서 세면 다른 약의 성분까지 세게 된다.
+const about = (p, text) => { const L = text.split('\n'), pad = (l) => l.match(/^\s*/)[0].length; return L.flatMap((l, i) => { if (!hit(p.re, l)) return []; let j = i + 1; while (j < L.length && L[j].trim() && pad(L[j]) > pad(l)) j++; return L.slice(i, j); }).join('\n'); };
 const quote = (re, t) => { const line = t.split('\n').find((l) => hit(re, l)) ?? ''; const c = line.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*#|]+/g, ' ').replace(/\s*\[\d+\]/g, '').replace(/\s+/g, ' ').trim(); const at = c.search(new RegExp(re)); const s = Math.max(0, at - 20); return (s ? '…' : '') + c.slice(s, s + 110) + (c.length > s + 110 ? '…' : ''); };
+const otc = results.filter((r) => r.question.categories.includes('products-health-otc')).map((r) => r.question.slug); const otcAnswers = answers.filter((a) => otc.includes(a.slug));
 const out = {
-  week: results.map((r) => r.week_start).sort().at(-1), fetched: new Date().toISOString().slice(0, 10), questionCount: results.length, answerCount: answers.length,
+  week: results.map((r) => r.week_start).sort().at(-1), fetched: new Date().toISOString().slice(0, 10), questionCount: results.length, answerCount: answers.length, otcCount: otcAnswers.length,
   ingredients: Object.fromEntries(INGREDIENTS.map((i) => [i.id, answers.filter((a) => a.text.includes(i.ja)).length])),
   questions: results.map((q) => ({ slug: q.question.slug, text: q.question.text, category: q.question.categories[0], week: q.week_start, answers: answers.filter((a) => a.slug === q.question.slug).length })),
   products: Object.fromEntries(PRODUCTS.map((p) => {
     const by = answers.filter((a) => says(p, a));
-    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => a.text.includes(ja.replace(/^dl-|^L-|^無水/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
+    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => about(p, a.text).includes(ja.replace(/^dl-|^d-|^L-|^無水/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
   })),
 };
 // 시판약 질문의 답에 나온 약 이름 전부. 성분을 확인한 약과 안 한 약을 화면에서 나눈다.

@@ -40,8 +40,8 @@ async function judge(text, shot) {
   if (found.length) {
     const stop = found.some((i) => i.level === 'stop'); let pic;
     if (shot?.canvas) { const boxes = shot.lines.filter((l) => findIngredients(l.text, ingredients).length).map((l) => l.bbox); if (boxes.length) pic = mark(shot.canvas, boxes); }
-    const ai = ps.map((p) => namedFor(p.id)).filter(Boolean); const total = answers?.answerCount;
-    show(stop ? 'stop' : 'ask', `<h2>${stop ? '두고 오세요' : '세관에 먼저 물어보세요'}</h2><ul>${found.map((i) => `<li><b lang="ja">${i.ja}</b><br>${i.ko}<br>${i.why} <a href="${root}i/${i.id}/">근거 보기</a></li>`).join('')}</ul>${ai.map(said).join('')}${total ? `<p>이 성분 이름을 적은 AI 답은 ${total}편 중 ${Math.max(...found.map((i) => answers.ingredients[i.id]))}편입니다. <a href="${GR}/c/products-health">GenRank.com 건강 제품</a></p>` : ''}${ps.map((p) => `<p><a href="${root}p/${p.id}/">${p.ko} 성분표와 AI 답 보기</a></p>`).join('')}<h3>지금 할 일</h3><p>이 성분이 없는 약으로 바꿔 달라고 하세요. 이미 샀다면 짐에 넣기 전에 관세청에 물어보세요.</p>${next}${keep(ps[0]?.ko ?? '', stop ? 'stop' : 'ask')}`, pic);
+    const ai = ps.map((p) => namedFor(p.id)).filter(Boolean); const total = answers?.otcCount;
+    show(stop ? 'stop' : 'ask', `<h2>${stop ? '한국에 가져오지 마세요' : '가져오기 전에 세관에 물어보세요'}</h2><ul>${found.map((i) => `<li><b lang="ja">${i.ja}</b><br>${i.ko}<br>${i.why} <a href="${root}i/${i.id}/">근거 보기</a></li>`).join('')}</ul>${ai.map(said).join('')}${total ? `<p>일본 시판약을 물은 AI 답 ${total}편 중 이 성분 이름을 적은 답은 ${Math.max(...found.map((i) => answers.ingredients[i.id]))}편입니다. <a href="${GR}/c/products-health-otc">GenRank.com 시판약</a><span class="src"> ${day(answers.week)} 주 측정</span></p>` : ''}${ps.map((p) => `<p><a href="${root}p/${p.id}/">${p.ko} 성분표와 AI 답 보기</a></p>`).join('')}<h3>지금 할 일</h3><p>이 성분이 없는 약으로 바꿔 달라고 하세요. 이미 샀다면 짐에 넣기 전에 관세청에 물어보세요.</p>${next}${keep(ps[0]?.ko ?? '', stop ? 'stop' : 'ask')}`, pic);
   } else if (shot && !readable(text)) show('', '<h2>글자를 못 읽었습니다</h2><p>상자 뒷면에서 <b lang="ja">成分</b>이라고 적힌 칸만 화면에 꽉 차게 다시 찍어 주세요. 빛이 비치면 상자를 조금 기울이세요.</p>');
   else if (!shot) { const n = lookup(text); show('', n.length ? `<h2>AI는 말하지만, 성분은 아직 모릅니다</h2>${n.map((x) => `<h3 lang="ja">${esc(x.name)}</h3>${said(x)}`).join('')}<p>제조사 성분표를 확인하지 않은 약입니다. 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>${keep(n[0].name, 'look')}` : `<h2>모르는 약입니다</h2><p>이름만으로는 알 수 없습니다. 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>${keep(text.split('\n')[0].slice(0, 40), 'look')}`); }
   else show('', `<h2>못 찾았습니다. 상자를 직접 한 번 더 보세요</h2><p>안전하다는 뜻이 아닙니다. 사진에서 글자를 놓쳤을 수 있습니다. 아래 네 가지 글자가 상자에 있는지 눈으로 찾아보세요.</p><ul>${ingredients.map((i) => `<li lang="ja">${i.ja}</li>`).join('')}</ul>${next}${keep('', 'look')}`);
@@ -82,5 +82,5 @@ draw();
 
 const dlg = $('#card'); document.addEventListener('click', (e) => {
   if (e.target.closest('[data-card]')) dlg.showModal(); if (e.target.closest('[data-close]')) dlg.close();
-  if (e.target.closest('[data-say]')) { const u = new SpeechSynthesisUtterance(dlg.querySelector('[lang=ja]').textContent); u.lang = 'ja-JP'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  if (e.target.closest('[data-say]')) { const u = new SpeechSynthesisUtterance([...dlg.querySelectorAll('[lang=ja]')].map((x) => x.textContent).join('、')); u.lang = 'ja-JP'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
 });
