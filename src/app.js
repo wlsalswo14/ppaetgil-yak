@@ -35,12 +35,13 @@ const next = '<div class="row"><button class="main" data-card>약사에게 보�
 const keep = (name, state) => `<form class="keep" data-state="${state}"><label>내 짐에 적기 <input name="n" value="${esc(name)}" maxlength="40" required placeholder="약 이름"></label><button>저장</button></form>`;
 async function judge(text, shot) {
   await Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
-  if (!shot) { // 이름만 적었을 때: 딱 맞는 약 → 걸리지 않는 약 → 비슷한 이름 고르기
-    const all = [...products, ...clear], ok = same(text, clear), exact = findProducts(text, products);
+  let ps = shot ? findProducts(text, products) : [same(text, products)].filter(Boolean); const read = findIngredients(text, ingredients);
+  if (!shot && !ps.length && !read.length) { // 이름만 적었을 때: 같은 이름 → AI가 말했지만 모르는 약 → 비슷한 이름 고르기
+    const ok = same(text, clear), known = lookup(text), near = candidates(text, [...products, ...clear]);
     if (ok) { const n = answers?.named.find((x) => x.name === ok.ja); return show('', `<h2>${ok.ko}, 걸리는 네 가지 성분이 없습니다</h2><p>제조사 성분표의 유효 성분에 없습니다. 반입을 보장하는 말은 아닙니다. 이름이 비슷한 다른 약인지 상자 이름을 끝까지 보세요.</p>${n ? said(n) : ''}<p><a href="${root}p/${ok.id}/">${ok.ko} 성분표 보기</a></p>`); }
-    const near = exact.length ? [] : candidates(text, all); if (near.length) return show('', `<h2>어느 약인가요?</h2><p>이름이 조금만 달라도 성분이 다릅니다. 상자 이름과 같은 것을 고르세요.</p><div class="pick">${near.map((p) => `<button type="button" data-name="${p.ko}"><span>${p.ko}</span><span lang="ja">${p.ja}</span></button>`).join('')}</div><p>여기 없으면 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>`);
+    if (near.length && !same(text, known.map((n) => ({ ja: n.name, ko: n.name })))) return show('', `<h2>어느 약인가요?</h2><p>이름이 조금만 달라도 성분이 다릅니다. 상자 이름과 똑같은 것만 고르세요.</p><div class="pick">${near.map((p) => `<button type="button" data-name="${p.ko}"><span>${p.ko}</span><span lang="ja">${p.ja}</span></button>`).join('')}</div><p>똑같은 이름이 없으면 상자 뒷면의 <b lang="ja">成分</b> 칸을 찍어 주세요.</p>`);
   }
-  const ps = findProducts(text, products); const ids = new Set(findIngredients(text, ingredients).map((i) => i.id)); ps.forEach((p) => p.hits.forEach((h) => ids.add(h)));
+  const ids = new Set(read.map((i) => i.id)); ps.forEach((p) => p.hits.forEach((h) => ids.add(h)));
   const found = ingredients.filter((i) => ids.has(i.id));
   if (found.length) {
     const stop = found.some((i) => i.level === 'stop'); let pic;

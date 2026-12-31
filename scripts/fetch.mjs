@@ -29,7 +29,7 @@ const hit = (re, t) => new RegExp(re).test(t);
 const says = (p, a) => hit(p.re, a.text) || a.names.some((n) => hit(p.re, n));
 // 그 약을 말한 줄과, 바로 아래 더 들여 쓴 줄만 그 약에 대한 말로 본다. 답 전체에서 세면 다른 약의 성분까지 세게 된다.
 const about = (p, text) => { const L = text.split('\n'), pad = (l) => l.match(/^\s*/)[0].length; return L.flatMap((l, i) => { if (!hit(p.re, l)) return []; let j = i + 1; while (j < L.length && L[j].trim() && pad(L[j]) > pad(l)) j++; return L.slice(i, j); }).join('\n'); };
-const quote = (re, t) => { const line = t.split('\n').find((l) => hit(re, l)) ?? ''; const c = line.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*#|]+/g, ' ').replace(/\s*\[\d+\]/g, '').replace(/\s+/g, ' ').trim(); const at = c.search(new RegExp(re)); const s = Math.max(0, at - 20); return (s ? '…' : '') + c.slice(s, s + 110) + (c.length > s + 110 ? '…' : ''); };
+const quote = (re, t) => { const line = t.split('\n').find((l) => hit(re, l)) ?? ''; const c = line.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*#|]+/g, ' ').replace(/\s*\[\d+\]/g, '').replace(/\s+/g, ' ').trim().replace(/^[-–・•]\s*/, ''); const at = c.search(new RegExp(re)); const s = Math.max(0, at - 20); return (s ? '…' : '') + c.slice(s, s + 110) + (c.length > s + 110 ? '…' : ''); };
 const otc = results.filter((r) => r.question.categories.includes('products-health-otc')).map((r) => r.question.slug); const otcAnswers = answers.filter((a) => otc.includes(a.slug));
 const out = {
   week: results.map((r) => r.week_start).sort().at(-1), fetched: new Date().toISOString().slice(0, 10), questionCount: results.length, answerCount: answers.length, otcCount: otcAnswers.length,

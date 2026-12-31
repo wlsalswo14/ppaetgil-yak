@@ -294,12 +294,12 @@
     {
      "model": "Google AI Mode",
      "slug": "health-otc-best-pain-relief-ja",
-     "text": "- イブクイック頭痛薬DX（エスエス製薬） / 成分：イブプロフェン ＋ 胃粘膜保護成分"
+     "text": "イブクイック頭痛薬DX（エスエス製薬） / 成分：イブプロフェン ＋ 胃粘膜保護成分"
     },
     {
      "model": "Google AI Overviews",
      "slug": "health-otc-best-pain-relief-ja",
-     "text": "- イブクイック頭痛薬DX（エスエス製薬）: イブプロフェンに酸化マグネシウムや無水カフェインなどを配合し、速やかな鎮痛と胃粘膜への配慮を両立した指定第2類医薬品です。"
+     "text": "イブクイック頭痛薬DX（エスエス製薬）: イブプロフェンに酸化マグネシウムや無水カフェインなどを配合し、速やかな鎮痛と胃粘膜への配慮を両立した指定第2類医薬品です。"
     }
    ],
    "partsSaid": [
@@ -424,7 +424,7 @@
     {
      "model": "Claude Haiku 5.5",
      "slug": "cold-flu-medicines-ja",
-     "text": "- 何症状も同時につらい場合 : パブロンSゴールドWなどの総合感冒薬が候補になります。複数症状（鼻水・咳・発熱）に同時対応できる総合型を選ぶのが一つの目安です。"
+     "text": "何症状も同時につらい場合 : パブロンSゴールドWなどの総合感冒薬が候補になります。複数症状（鼻水・咳・発熱）に同時対応できる総合型を選ぶのが一つの目安です。"
     },
     {
      "model": "Gemini 3.5 Flash-Lite",
@@ -434,7 +434,7 @@
     {
      "model": "Google AI Mode",
      "slug": "cold-flu-medicines-ja",
-     "text": "- パブロンSゴールドW（大正製薬）"
+     "text": "パブロンSゴールドW（大正製薬）"
     }
    ],
    "partsSaid": [
@@ -461,7 +461,7 @@
     {
      "model": "Google AI Mode",
      "slug": "over-counter-medicines-family-medicine-cabinet-ja",
-     "text": "- パブロンゴールドA や 新ルルA錠s など"
+     "text": "パブロンゴールドA や 新ルルA錠s など"
     }
    ],
    "partsSaid": [
@@ -489,7 +489,7 @@
     {
      "model": "Google AI Mode",
      "slug": "cold-flu-medicines-ja",
-     "text": "- ベンザブロックLプレミアム / IPプレミアム（塩野義製薬）"
+     "text": "ベンザブロックLプレミアム / IPプレミアム（塩野義製薬）"
     }
    ],
    "partsSaid": [
@@ -517,7 +517,7 @@
     {
      "model": "Google AI Mode",
      "slug": "cold-flu-medicines-ja",
-     "text": "- エスタックEXネオ（エスエス製薬）"
+     "text": "エスタックEXネオ（エスエス製薬）"
     }
    ],
    "partsSaid": [
@@ -525,6 +525,41 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "lulu-a-gold-dx-alpha": {
+   "answers": 3,
+   "quiet": true,
+   "questions": [
+    "cold-flu-medicines-ja",
+    "over-counter-medicines-family-medicine-cabinet-ja"
+   ],
+   "quotes": [
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "cold-flu-medicines-ja",
+     "text": "新ルルAゴールドDXα"
+    },
+    {
+     "model": "Google AI Mode",
+     "slug": "cold-flu-medicines-ja",
+     "text": "新ルルAゴールドDXα（第一三共ヘルスケア）"
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "over-counter-medicines-family-medicine-cabinet-ja",
+     "text": "代表例：パブロンゴールドA、新ルルAゴールドDXα など"
+    }
+   ],
+   "partsSaid": [
+    0,
+    0,
+    0,
+    1,
     0,
     0,
     0,
@@ -633,7 +668,7 @@
     "cold-flu-medicines-ja",
     "over-counter-medicines-family-medicine-cabinet-ja"
    ],
-   "product": null
+   "product": "lulu-a-gold-dx-alpha"
   },
   {
    "name": "ガスター10",

@@ -52,9 +52,9 @@ GenRank.com 일본 지수의 건강 제품 질문 38개, AI 답 216개를 셌습
 
 ## 페이지와 공유 정보
 
-`scripts/build.mjs`가 걸리는 약 11종, 걸리는 네 가지 성분이 없는 약 2종, 약 종류 3가지, 성분 4가지, 질문 6개의 페이지를 하나씩 만듭니다. 목록과 첫 화면까지 31쪽입니다. 쪽마다 `title`, `description`, `canonical`, `og:title`, `og:description`, `og:url`, `og:image`(1200×630)가 다릅니다. 예: [이브 A정](https://wlsalswo14.github.io/ppaetgil-yak/p/eve-a/), [이브 A정 공유 그림](https://wlsalswo14.github.io/ppaetgil-yak/og/p-eve-a.png). [sitemap.xml](https://wlsalswo14.github.io/ppaetgil-yak/sitemap.xml)에 모두 있습니다.
+`scripts/build.mjs`가 걸리는 약 12종, 걸리는 네 가지 성분이 없는 약 5종, 약 종류 3가지, 성분 4가지, 질문 6개의 페이지를 하나씩 만듭니다. 목록과 첫 화면까지 35쪽입니다. 쪽마다 `title`, `description`, `canonical`, `og:title`, `og:description`, `og:url`, `og:image`(1200×630)가 다릅니다. 예: [이브 A정](https://wlsalswo14.github.io/ppaetgil-yak/p/eve-a/), [이브 A정 공유 그림](https://wlsalswo14.github.io/ppaetgil-yak/og/p-eve-a.png). [sitemap.xml](https://wlsalswo14.github.io/ppaetgil-yak/sitemap.xml)에 모두 있습니다.
 
-`npm run check`가 31쪽을 모두 열어 제목, 설명, 공유 그림이 있고 서로 다른지 확인합니다. 하나라도 비거나 같으면 갱신이 멈춥니다.
+`npm run check`가 35쪽을 모두 열어 제목, 설명, 공유 그림이 있고 서로 다른지 확인합니다. 하나라도 비거나 같으면 갱신이 멈춥니다.
 
 ## 실행
 
@@ -96,7 +96,7 @@ npm run serve                    # http://localhost:4173
 
 ## 고친 기록
 
-- 2026-12-31: 제조사 페이지와 다시 맞춰 신 루루A 골드s에 빠져 있던 메틸에페드린을 더하고, 약 11종의 유효 성분을 모두 옮겼습니다.
+- 2026-12-31: 제조사 페이지와 다시 맞춰 신 루루A 골드s에 빠져 있던 메틸에페드린을 더하고, 약 전부의 유효 성분을 모두 옮겼습니다.
 - 2026-12-31: 약사에게 보여 주는 문장이 두 성분만 물었습니다. 네 성분을 모두 묻게 고쳤습니다.
 - 2026-12-31: 아직 측정하지 않은 새 질문이 생기면 측정 주가 비던 문제를 고쳤습니다.
 

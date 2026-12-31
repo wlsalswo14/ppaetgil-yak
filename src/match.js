@@ -17,19 +17,15 @@ export function findIngredients(text, list) {
   const hay = fold(text);
   return list.filter((i) => near(fold(i.ja), hay, Math.floor(i.ja.length * 0.22)) || text.replace(/\s/g, '').includes(i.ko));
 }
-export function findProducts(text, list) {
-  const t = text.normalize('NFKC').replace(/\s/g, '').toLowerCase();
-  const hits = list.filter((p) => [p.ja, p.ko, ...(p.alias ?? [])].some((n) => t.includes(n.normalize('NFKC').replace(/\s/g, '').toLowerCase())));
-  // '이브 퀵 두통약 DX'를 '이브 퀵 두통약'으로도 세지 않는다
-  return hits.filter((p) => !hits.some((o) => o !== p && o.ko.replace(/\s/g, '').startsWith(p.ko.replace(/\s/g, ''))));
-}
-// 네 성분이 없다고 말하는 것은 이름이 글자 그대로 같을 때만. '로키소닌S 퀵'은 로키소닌S가 아니다.
+// 사진 속 약 이름. 이름이 이어지는 다른 약(プレミアムDX 등)은 re가 걸러 낸다.
+export const findProducts = (text, list) => { const t = text.normalize('NFKC').replace(/\s/g, ''); return list.filter((p) => new RegExp(p.re.normalize('NFKC')).test(t)); };
+// 적은 이름만으로 판정하는 것은 글자 그대로 같을 때만. '로키소닌S 퀵'은 로키소닌S가 아니다.
 const flat = (t) => t.normalize('NFKC').replace(/\s/g, '').toLowerCase();
 export const same = (text, list) => list.find((p) => [p.ja, p.ko].some((n) => flat(n) === flat(text)));
 // '이브', '로키소닌', 'イブクイック'처럼 일부만 적었을 때 고를 약
 export function candidates(text, list) {
-  const k = text.normalize('NFKC').replace(/\s/g, '').toLowerCase(); if (k.length < 2) return [];
-  return list.filter((p) => [p.ja, p.ko].some((n) => n.normalize('NFKC').replace(/\s/g, '').toLowerCase().includes(k)));
+  const k = flat(text); if (k.length < 2) return []; const inOrder = (n) => { let i = 0; for (const c of n) if (c === k[i]) i++; return i === k.length; };
+  return list.filter((p) => [p.ja, p.ko].map(flat).some((n) => n.includes(k) || k.includes(n) || (k.length > 3 && inOrder(n))));
 }
 // 성분표를 제대로 읽었는지. 성분이라는 글자나 흔한 성분 이름이 보여야 한다.
 const COMMON = ['イブプロフェン', 'アセトアミノフェン', 'カフェイン', 'ロキソプロフェン', '酸化マグネシウム', 'セルロース', 'ステアリン酸', 'マクロゴール', 'タルク', 'ヒプロメロース'];

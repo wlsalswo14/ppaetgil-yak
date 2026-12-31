@@ -4,7 +4,7 @@ for (const p of PRODUCTS) { const t = '成分(2錠中) ' + p.parts.map((x) => x[
 assert.equal(ids('アリルイソプ口ビルアセチル尿素'), 'aiau'); assert.equal(ids('ジヒド口コテインリン酸塩'), 'codeine');
 assert.equal(ids('イブプロフェン アセトアミノフェン 無水カフェイン プソイドエフェドリン塩酸塩 ブロモバレリル尿素 イソプロピルメチルフェノール ロキソプロフェンナトリウム水和物 デキストロメトルファン臭化水素酸塩 ブロムヘキシン塩酸塩 エテンザミド'), '');
 assert.equal(ids('알릴이소프로필아세틸우레아 60mg'), 'aiau');
-assert.deepEqual(findProducts('이브퀵 두통약 DX 두 통', PRODUCTS).map((p) => p.id), ['eve-quick-dx']); assert.deepEqual(findProducts('イブA錠EX', PRODUCTS).map((p) => p.id).includes('eve-a-ex'), true);
+for (const [t, w] of [['イブA錠 EX 40錠', 'eve-a-ex'], ['イブA錠 60錠', 'eve-a'], ['バファリンプレミアムDX', ''], ['ロキソニンSプレミアムファイン', '']]) assert.equal(findProducts(t, PRODUCTS).map((p) => p.id).join(), w, t);
 assert.equal(readable('안녕하세요'), false); assert.equal(readable('成分 イブプロフェン 200mg 無水カフェイン 80mg 添加物 セルロース タルク'), true);
 import { ics } from '../src/bag.js';
 const cal = ics({ date: '2027-01-01', items: [{ name: '이브, 두 통', state: 'stop' }] }, 'https://x/'); assert.match(cal, /DTSTART:20261231T200000/); assert.match(cal, /이브\\, 두 통: 두고 오기/);
@@ -16,7 +16,7 @@ assert.match(verdict(box, './'), /AI 답 2개 어디에도 이 이름은 없었�
 console.log('상자 시험 통과');
 import { candidates, same } from '../src/match.js'; import { CLEAR } from './rules.mjs';
 const all = [...PRODUCTS, ...CLEAR], c = (t) => candidates(t, all).map((p) => p.id);
-assert.equal(c('이브').length, 4); assert.deepEqual(c('이브퀵'), ['eve-quick-dx', 'eve-quick']); assert.deepEqual(c('로키소닌').sort(), ['loxonin-s', 'loxonin-s-premium']); assert.ok(c('イブクイック').length === 2 && c('파브론').length === 2); assert.deepEqual(c('없는약'), []);
+assert.equal(c('이브').length, 4); assert.deepEqual(c('이브퀵DX'), ['eve-quick-dx']); assert.deepEqual(c('이브퀵 두통약DX')[0], 'eve-quick-dx'); assert.deepEqual(c('이브퀵'), ['eve-quick-dx', 'eve-quick']); assert.deepEqual(c('로키소닌').sort(), ['loxonin-s', 'loxonin-s-premium']); assert.ok(c('イブクイック').length === 2 && c('파브론').length === 2); assert.deepEqual(c('없는약'), []);
 assert.equal(same('로키소닌 S', CLEAR)?.id, 'loxonin-s'); for (const t of ['로키소닌S 퀵', '로키소닌S 프리미엄', 'ロキソニンSプラス', '타이레놀A 두 통']) assert.equal(same(t, CLEAR), undefined, t);
 for (const p of CLEAR) assert.equal(ids(p.parts.map((x) => x[0]).join(' ')), '', p.ja);
 console.log('이름 시험 통과');
