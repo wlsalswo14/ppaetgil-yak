@@ -9,3 +9,8 @@ assert.equal(readable('안녕하세요'), false); assert.equal(readable('成分 
 import { ics } from '../src/bag.js';
 const cal = ics({ date: '2027-01-01', items: [{ name: '이브, 두 통', state: 'stop' }] }, 'https://x/'); assert.match(cal, /DTSTART:20261231T200000/); assert.match(cal, /이브\\, 두 통: 두고 오기/);
 console.log('맞춤 시험 통과');
+import { faces, verdict } from '../src/flip.js';
+const box = { id: 'x', ja: 'イブA錠', ko: '이브 A정', per: '1회분', answers: 2, level: 'stop', parts: [{ ja: 'イブプロフェン', ko: '이부프로펜', mg: '150mg', said: true }, { ja: 'アリルイソプロピルアセチル尿素', ko: '알릴이소프로필아세틸우레아', mg: '60mg', said: false, bad: true }] };
+assert.match(faces(box), /상자에는 1개 더 있습니다/); assert.equal(faces(box).match(/class="part bad"/g).length, 1);
+assert.match(verdict(box, './'), /AI 답 2편은 이 이름을 적지 않았습니다/); box.parts[1].said = true; assert.doesNotMatch(verdict(box, './'), /적지 않았습니다/);
+console.log('상자 시험 통과');

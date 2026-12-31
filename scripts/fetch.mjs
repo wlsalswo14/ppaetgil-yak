@@ -19,7 +19,10 @@ process.on('uncaughtException', async (err) => { console.error(err.message); awa
 const { questions } = await get('/categories/products-health/questions', { limit: 200 });
 const slugs = questions.filter((q) => (q.status ?? 'active') === 'active').map((q) => q.slug);
 const batches = []; for (let i = 0; i < slugs.length; i += 40) batches.push(slugs.slice(i, i + 40));
-const results = (await Promise.all(batches.map((b) => get('/questions/results', { slugs: b.join(',') })))).flatMap((d) => d.results);
+const all = (await Promise.all(batches.map((b) => get('/questions/results', { slugs: b.join(',') })))).flatMap((d) => d.results);
+// 새로 생겨 아직 측정하지 않은 질문은 week_start가 비어 있다. 세지 않는다.
+const results = all.filter((r) => r.week_start && r.responses.some((x) => x.response_text));
+if (!results.length) throw new Error('측정한 답이 하나도 없습니다.');
 const answers = results.flatMap((q) => q.responses.filter((r) => r.response_text).map((r) => ({ slug: q.question.slug, model: q.models.find((m) => m.model_id === r.model_id)?.name ?? r.model_id, text: r.response_text, names: (r.entities ?? []).map((x) => x.name) })));
 const hit = (re, t) => new RegExp(re).test(t);
 // 답 원문에 이름이 있거나, GenRank.com이 그 답에서 그 약을 뽑았으면 말한 것으로 센다
@@ -31,7 +34,7 @@ const out = {
   questions: results.map((q) => ({ slug: q.question.slug, text: q.question.text, category: q.question.categories[0], week: q.week_start, answers: answers.filter((a) => a.slug === q.question.slug).length })),
   products: Object.fromEntries(PRODUCTS.map((p) => {
     const by = answers.filter((a) => says(p, a));
-    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => a.text.includes(ja.replace(/^dl-|^L-/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
+    return [p.id, { answers: by.length, questions: [...new Set(by.map((a) => a.slug))], quotes: by.map((a) => ({ model: a.model, slug: a.slug, text: hit(p.re, a.text) ? quote(p.re, a.text) : `「${p.ja}」` })), partsSaid: p.parts.map(([ja]) => by.filter((a) => a.text.includes(ja.replace(/^dl-|^L-|^無水/, '').replace(/(リン酸塩|塩酸塩|ナトリウム水和物|マレイン酸塩)$/, ''))).length) }];
   })),
 };
 // 시판약 질문의 답에 나온 약 이름 전부. 성분을 확인한 약과 안 한 약을 화면에서 나눈다.

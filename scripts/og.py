@@ -4,6 +4,14 @@ from PIL import Image, ImageDraw, ImageFont
 B='C:/Windows/Fonts/malgunbd.ttf' if os.name=='nt' else '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 os.makedirs('docs/og',exist_ok=True)
 for o in json.load(open('data/og.json',encoding='utf-8')):
+    if o['id']=='home':  # 첫 화면: 앞면(먹색)과 뒷면(성분표)
+        im=Image.new('RGB',(1200,630),'white'); d=ImageDraw.Draw(im); t=lambda s:ImageFont.truetype(B,s)
+        d.rectangle((40,40,610,590),fill='#14110f'); d.multiline_text((80,100),'일본에서 산 약,\n한국에서\n뺏길까요?',font=t(68),fill='white',spacing=22); d.text((80,500),'뺏길 약',font=t(40),fill='white')
+        d.rectangle((640,40,1160,590),outline='#14110f',width=8); y=62
+        for r in ('이부프로펜','산화마그네슘','무수카페인'):
+            d.text((674,y+22),r,font=t(38),fill='#14110f'); y+=108; d.line((644,y,1156,y),fill='#14110f',width=3)
+        d.rectangle((648,y+2,1152,582),fill='#d3210b'); d.multiline_text((674,y+32),'알릴이소프로필\n아세틸우레아',font=t(50),fill='white',spacing=14)
+        im.save('docs/og/home.png',optimize=True); continue
     im=Image.new('RGB',(1200,630),'white'); d=ImageDraw.Draw(im); d.rectangle((40,40,1160,590),outline='#14110f',width=8)
     size=84
     while True:

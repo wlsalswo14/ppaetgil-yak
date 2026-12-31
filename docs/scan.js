@@ -33,9 +33,11 @@ export async function passes(file, read, found, step) {
   for (const [i, p] of plan.entries()) { step(i + 1, plan.length); const c = p(), r = await read(c); all += '\n' + r.text; if (found(r.text)) return { text: all, canvas: c, lines: r.lines }; } return { text: all };
 }
 
-// 읽은 성분표에서 걸리는 줄만 빨갛게 칠해 잘라 낸다
+// 읽은 성분표에서 걸리는 줄만 잘라 내고, 빨간 줄을 왼쪽부터 긋는다. o.paint(0~1)로 어디까지 그을지 정한다.
 export function mark(c, boxes) {
   const h = Math.max(...boxes.map((b) => b.y1 - b.y0)); const y0 = Math.max(0, Math.min(...boxes.map((b) => b.y0)) - h * 3.2), y1 = Math.min(c.height, Math.max(...boxes.map((b) => b.y1)) + h * 3.2);
   const x0 = Math.max(0, Math.min(...boxes.map((b) => b.x0)) - h), x1 = Math.min(c.width, Math.max(Math.max(...boxes.map((b) => b.x1)) + h, x0 + h * 14)); const k = Math.max(1, 900 / (x1 - x0));
-  const o = canvas((x1 - x0) * k, (y1 - y0) * k), x = ctx(o); x.imageSmoothingQuality = 'high'; x.scale(k, k); x.translate(-x0, -y0); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ff5a45'; for (const b of boxes) x.fillRect(x0, b.y0 - h * 0.12, x1 - x0, b.y1 - b.y0 + h * 0.24); return o;
+  const o = canvas((x1 - x0) * k, (y1 - y0) * k), x = ctx(o); x.imageSmoothingQuality = 'high'; x.scale(k, k); x.translate(-x0, -y0); 
+  o.paint = (p) => { x.globalCompositeOperation = 'source-over'; x.drawImage(c, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ff5a45'; x.beginPath(); for (const b of boxes) x.rect(x0, b.y0 - h * 0.12, (x1 - x0) * p, b.y1 - b.y0 + h * 0.24); x.fill(); };
+  o.paint(1); return o;
 }

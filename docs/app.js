@@ -1,7 +1,8 @@
 import { findIngredients, findProducts, readable, fold } from './match.js';
 import { passes, mark } from './scan.js';
 import * as bag from './bag.js';
-const { ingredients, products, root, week } = JSON.parse(document.getElementById('d').textContent);
+import { start } from './flip.js';
+const { ingredients, products, shelf, root } = JSON.parse(document.getElementById('d').textContent); start(shelf, root);
 const out = document.getElementById('out'); const $ = (s) => document.querySelector(s); const URL0 = new URL(root, location.href).href;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const day = (w) => { const [y, m, d] = w.split('-'); return `${y}년 ${+m}월 ${+d}일`; };
@@ -23,8 +24,14 @@ const said = (n) => `<p>일본 AI 답 ${n.answers}편이 이 약을 말했습니
 const namedFor = (id) => answers?.named.filter((n) => n.product === id).sort((a, b) => b.answers - a.answers)[0];
 const lookup = (t) => { const k = fold(t).toLowerCase(); return k.length < 2 ? [] : (answers?.named ?? []).filter((n) => { const m = fold(n.name).toLowerCase(); return m === k || (k.length > 3 && (m.includes(k) || k.includes(m))); }).slice(0, 4); };
 
-function show(cls, html, pic) { out.className = cls; out.innerHTML = html; if (pic) { pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', '찍은 성분표에서 걸리는 줄을 빨갛게 표시한 사진'); out.querySelector('h2').after(pic); } out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
-const next = '<div class="row"><button data-card>약사에게 보여주기</button><a class="btn" href="tel:125">관세청 125에 전화 (한국에서)</a></div>';
+// 빨간 줄을 긋는다. 움직임을 줄인 기기에서는 처음부터 그어 둔다. 화면이 멈춰도 줄은 반드시 남는다.
+function sweep(pic) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; let t0, done = false; pic.paint(0);
+  const step = (t) => { if (done) return; t0 ??= t; const p = Math.min(1, Math.max(0, (t - t0 - 450) / 650)); pic.paint(1 - (1 - p) ** 3); if (p < 1) requestAnimationFrame(step); else done = true; };
+  requestAnimationFrame(step); setTimeout(() => { if (!done) { done = true; pic.paint(1); } }, 1800);
+}
+function show(cls, html, pic) { out.className = cls; out.innerHTML = html; if (pic) { pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', '찍은 성분표에서 걸리는 줄을 빨갛게 표시한 사진'); out.querySelector('h2').after(pic); sweep(pic); } out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+const next = '<div class="row"><button class="main" data-card>약사에게 보여주기</button><a class="btn" href="tel:125">관세청 125에 전화 (한국에서)</a></div>';
 const keep = (name, state) => `<form class="keep" data-state="${state}"><label>내 짐에 적기 <input name="n" value="${esc(name)}" maxlength="40" required placeholder="약 이름"></label><button>저장</button></form>`;
 async function judge(text, shot) {
   await Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
@@ -63,6 +70,7 @@ function draw() {
   $('#bag-list').innerHTML = b.items.map((i, n) => `<li class="${i.state}"><label><input type="checkbox" data-done="${n}"${i.state === 'done' ? ' checked' : ''}><span>${esc(i.name)}</span></label><b>${bag.STATES[i.state]}</b><button data-del="${n}" aria-label="${esc(i.name)} 지우기">지우기</button></li>`).join('');
   $('#back').value = b.date; $('#cal').disabled = !b.date; $('#send').hidden = !b.items.length;
 }
+document.addEventListener('click', (e) => { const k = e.target.closest('[data-bag]'); if (!k) return; const p = shelf.find((x) => x.id === k.dataset.bag); bag.add({ name: p.ko, state: p.level }); draw(); k.outerHTML = '<a class="btn" href="#bag">적었습니다. 내 짐 보기</a>'; });
 document.addEventListener('submit', (e) => { const f = e.target.closest('.keep'); if (!f) return; e.preventDefault(); const ok = bag.add({ name: f.n.value.trim(), state: f.dataset.state }); draw(); f.outerHTML = `<p class="kept">${ok ? '내 짐에 적었습니다.' : '이 브라우저는 저장을 막고 있어 창을 닫으면 사라집니다.'} <a href="#bag">내 짐 보기</a></p>`; });
 box.addEventListener('change', (e) => { const b = bag.load(); if (e.target.dataset.done) { const i = b.items[e.target.dataset.done]; if (i.state === 'done') i.state = i.was ?? 'look'; else { i.was = i.state; i.state = 'done'; } } if (e.target.id === 'back') b.date = e.target.value; bag.save(b); draw(); });
 box.addEventListener('click', async (e) => {
