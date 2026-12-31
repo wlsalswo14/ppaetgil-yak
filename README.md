@@ -4,7 +4,7 @@
 
 https://wlsalswo14.github.io/ppaetgil-yak/
 
-시연 영상: https://www.youtube.com/watch?v=4fV3vrrT5do
+시연 영상: https://www.youtube.com/watch?v=_7j1LakEkk0
 
 ![휴대폰 390px 화면: AI가 성분 세 개를 적은 앞면, 뒤집어서 빨간 줄이 그어진 뒷면, 약사에게 보여 줄 일본어](screens.png)
 
