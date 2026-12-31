@@ -14,3 +14,9 @@ const box = { id: 'x', ja: 'イブA錠', ko: '이브 A정', per: '1회분', answ
 assert.match(faces(box), /AI가 적지 않은 성분 1개/); assert.equal(faces(box).match(/class="part bad"/g).length, 1);
 assert.match(verdict(box, './'), /AI 답 2편 어디에도 이 이름은 없었습니다/); box.parts[1].said = true; assert.doesNotMatch(verdict(box, './'), /어디에도/);
 console.log('상자 시험 통과');
+import { candidates, same } from '../src/match.js'; import { CLEAR } from './rules.mjs';
+const all = [...PRODUCTS, ...CLEAR], c = (t) => candidates(t, all).map((p) => p.id);
+assert.equal(c('이브').length, 4); assert.deepEqual(c('이브퀵'), ['eve-quick-dx', 'eve-quick']); assert.deepEqual(c('로키소닌').sort(), ['loxonin-s', 'loxonin-s-premium']); assert.ok(c('イブクイック').length === 2 && c('파브론').length === 2); assert.deepEqual(c('없는약'), []);
+assert.equal(same('로키소닌 S', CLEAR)?.id, 'loxonin-s'); for (const t of ['로키소닌S 퀵', '로키소닌S 프리미엄', 'ロキソニンSプラス', '타이레놀A 두 통']) assert.equal(same(t, CLEAR), undefined, t);
+for (const p of CLEAR) assert.equal(ids(p.parts.map((x) => x[0]).join(' ')), '', p.ja);
+console.log('이름 시험 통과');

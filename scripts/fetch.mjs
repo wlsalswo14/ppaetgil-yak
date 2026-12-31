@@ -33,7 +33,7 @@ const quote = (re, t) => { const line = t.split('\n').find((l) => hit(re, l)) ??
 const otc = results.filter((r) => r.question.categories.includes('products-health-otc')).map((r) => r.question.slug); const otcAnswers = answers.filter((a) => otc.includes(a.slug));
 const out = {
   week: results.map((r) => r.week_start).sort().at(-1), fetched: new Date().toISOString().slice(0, 10), questionCount: results.length, answerCount: answers.length, otcCount: otcAnswers.length,
-  ingredients: Object.fromEntries(INGREDIENTS.map((i) => [i.id, answers.filter((a) => a.text.includes(i.ja)).length])),
+  ingredients: Object.fromEntries(INGREDIENTS.map((i) => [i.id, otcAnswers.filter((a) => a.text.includes(i.ja)).length])),
   questions: results.map((q) => ({ slug: q.question.slug, text: q.question.text, category: q.question.categories[0], week: q.week_start, answers: answers.filter((a) => a.slug === q.question.slug).length })),
   products: Object.fromEntries(PRODUCTS.map((p) => {
     const by = answers.filter((a) => says(p, a));

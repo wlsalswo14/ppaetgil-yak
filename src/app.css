@@ -44,3 +44,5 @@ footer{margin:56px 0 0;padding:18px 0 40px;border-top:6px solid var(--rule);font
 .more{margin-top:18px;font-weight:700;font-size:15.5px}.more+#shelf{margin-top:2px}.names .src{margin:-10px 0 11px}#ask{margin-top:4px}
 .many .part{padding:4px 14px}.many .part small{font-size:13.5px}.many .bad b{font-size:18px}
 .avoid{list-style:none;padding:0;border-top:3px solid var(--ink)}.avoid li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:9px 0;border-bottom:1px solid var(--ink)}.avoid b{font-size:clamp(19px,5.6vw,28px);line-height:1.4;word-break:keep-all}.avoid span{color:var(--dim);font-size:15px}dialog p[lang=ja]{word-break:auto-phrase}
+.instead{margin-top:14px;padding:11px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.instead a{font-weight:700}.plain a>span:last-child{color:var(--ink)}
+.pick{display:grid;gap:8px;margin:12px 0}.pick button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;text-align:left;width:100%}.pick span:first-child{font-weight:700}

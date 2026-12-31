@@ -23,6 +23,14 @@ export function findProducts(text, list) {
   // '이브 퀵 두통약 DX'를 '이브 퀵 두통약'으로도 세지 않는다
   return hits.filter((p) => !hits.some((o) => o !== p && o.ko.replace(/\s/g, '').startsWith(p.ko.replace(/\s/g, ''))));
 }
+// 네 성분이 없다고 말하는 것은 이름이 글자 그대로 같을 때만. '로키소닌S 퀵'은 로키소닌S가 아니다.
+const flat = (t) => t.normalize('NFKC').replace(/\s/g, '').toLowerCase();
+export const same = (text, list) => list.find((p) => [p.ja, p.ko].some((n) => flat(n) === flat(text)));
+// '이브', '로키소닌', 'イブクイック'처럼 일부만 적었을 때 고를 약
+export function candidates(text, list) {
+  const k = text.normalize('NFKC').replace(/\s/g, '').toLowerCase(); if (k.length < 2) return [];
+  return list.filter((p) => [p.ja, p.ko].some((n) => n.normalize('NFKC').replace(/\s/g, '').toLowerCase().includes(k)));
+}
 // 성분표를 제대로 읽었는지. 성분이라는 글자나 흔한 성분 이름이 보여야 한다.
 const COMMON = ['イブプロフェン', 'アセトアミノフェン', 'カフェイン', 'ロキソプロフェン', '酸化マグネシウム', 'セルロース', 'ステアリン酸', 'マクロゴール', 'タルク', 'ヒプロメロース'];
 export function readable(text) {

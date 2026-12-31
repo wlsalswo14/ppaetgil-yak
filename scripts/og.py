@@ -19,6 +19,6 @@ for o in json.load(open('data/og.json',encoding='utf-8')):
         if max(d.textlength(l,font=f) for l in o['big'].split('\n'))<=1020 or size<40: break
         size-=4
     d.multiline_text((88,110),o['big'],font=f,fill='#14110f',spacing=22)
-    d.rectangle((40,430,1160,590),fill='#d3210b'); s=48
+    d.rectangle((40,430,1160,590),fill='#14110f' if o.get('ok') else '#d3210b'); s=48
     while d.textlength(o['small'],font=ImageFont.truetype(B,s))>1020: s-=2
     d.text((88,510),o['small'],font=ImageFont.truetype(B,s),fill='white',anchor='lm'); im.save(f"docs/og/{o['id']}.png",optimize=True)

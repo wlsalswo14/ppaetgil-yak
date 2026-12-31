@@ -26,8 +26,9 @@ GenRank.com 일본 지수의 건강 제품 질문 38개, AI 답 216편을 셌습
 0. 약이 없어도 됩니다. 첫 화면의 상자를 누르면 뒤집힙니다. 앞면은 AI가 적은 성분, 뒷면은 제조사 성분표입니다. 아래 이름을 누르면 AI가 말한 다른 약으로 바뀝니다.
 1. [내 약 성분표 찍기]를 누르고 상자 뒷면의 `成分` 칸을 찍습니다. 글자는 휴대폰 안에서 읽습니다(Tesseract.js). 사진을 보내지 않습니다.
 2. 걸리는 성분이 있으면 **찍은 사진의 그 줄에 빨간 줄을 그어** 보여주고, 근거와 AI가 이 약을 말한 횟수를 함께 알려 줍니다.
-3. [약사에게 보여주기]를 누르면 그 성분이 없는 약을 찾는 일본어 문장이 크게 나오고, 소리로도 읽습니다.
-4. [저장]을 누르면 '내 짐'에 남습니다. 귀국하는 날을 고르면 전날 밤 8시 달력 알림(.ics)을 만들고, 그날 다시 열어 하나씩 정리합니다. 같이 가는 사람에게 목록을 보낼 수도 있습니다. 기록은 이 휴대폰에만 남습니다.
+3. 네 성분이 없는 두통약도 보여 줍니다. AI가 말한 약 가운데 제조사 성분표로 확인한 것이고, AI가 많이 말한 순서입니다.
+4. [약사에게 보여주기]를 누르면 그 성분이 없는 약을 찾는 일본어 문장이 크게 나오고, 소리로도 읽습니다.
+5. [저장]을 누르면 '내 짐'에 남습니다. 귀국하는 날을 고르면 전날 밤 8시 달력 알림(.ics)을 만들고, 그날 다시 열어 하나씩 정리합니다. 같이 가는 사람에게 목록을 보낼 수도 있습니다. 기록은 이 휴대폰에만 남습니다.
 
 ## 데이터가 화면에 나오는 길
 
@@ -51,9 +52,9 @@ GenRank.com 일본 지수의 건강 제품 질문 38개, AI 답 216편을 셌습
 
 ## 페이지와 공유 정보
 
-`scripts/build.mjs`가 약 11종, 약 종류 3가지, 성분 4가지, 질문 8개의 페이지를 하나씩 만듭니다. 목록과 첫 화면까지 31쪽입니다. 쪽마다 `title`, `description`, `canonical`, `og:title`, `og:description`, `og:url`, `og:image`(1200×630)가 다릅니다. 예: [이브 A정](https://wlsalswo14.github.io/ppaetgil-yak/p/eve-a/), [이브 A정 공유 그림](https://wlsalswo14.github.io/ppaetgil-yak/og/p-eve-a.png). [sitemap.xml](https://wlsalswo14.github.io/ppaetgil-yak/sitemap.xml)에 모두 있습니다.
+`scripts/build.mjs`가 걸리는 약 11종, 네 성분이 없는 약 2종, 약 종류 3가지, 성분 4가지, 질문 8개의 페이지를 하나씩 만듭니다. 목록과 첫 화면까지 33쪽입니다. 쪽마다 `title`, `description`, `canonical`, `og:title`, `og:description`, `og:url`, `og:image`(1200×630)가 다릅니다. 예: [이브 A정](https://wlsalswo14.github.io/ppaetgil-yak/p/eve-a/), [이브 A정 공유 그림](https://wlsalswo14.github.io/ppaetgil-yak/og/p-eve-a.png). [sitemap.xml](https://wlsalswo14.github.io/ppaetgil-yak/sitemap.xml)에 모두 있습니다.
 
-`npm run check`가 31쪽을 모두 열어 제목, 설명, 공유 그림이 있고 서로 다른지 확인합니다. 하나라도 비거나 같으면 갱신이 멈춥니다.
+`npm run check`가 33쪽을 모두 열어 제목, 설명, 공유 그림이 있고 서로 다른지 확인합니다. 하나라도 비거나 같으면 갱신이 멈춥니다.
 
 ## 실행
 

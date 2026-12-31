@@ -38,3 +38,8 @@ export const PRODUCTS = [
   { id: 'lulu-a-gold-s', ja: '新ルルAゴールドs', ko: '신 루루A 골드s', use: 'cold', re: '新ルルAゴールドs', per: '하루치', src: 'https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_gold_s/', maker: '다이이치산쿄헬스케어',
     parts: [['クレマスチンフマル酸塩', '클레마스틴푸마르산염', '1.34mg'], ['ベラドンナ総アルカロイド', '벨라돈나총알칼로이드', '0.3mg'], ['ブロムヘキシン塩酸塩', '브롬헥신염산염', '12mg'], ['アセトアミノフェン', '아세트아미노펜', '900mg'], ['ジヒドロコデインリン酸塩', '디히드로코데인인산염', '24mg'], ['ノスカピン', '노스카핀', '48mg'], ['dl-メチルエフェドリン塩酸塩', 'dl-메틸에페드린염산염', '60mg'], ['無水カフェイン', '무수카페인', '75mg'], ['ベンフォチアミン', '벤포티아민(비타민 B1)', '24mg']] },
 ];
+// 제조사 성분표에 위 네 성분이 없는 약. 괜찮다고 보장하는 목록이 아니라, 약을 바꿀 때 먼저 볼 후보다.
+export const CLEAR = [
+  { id: 'tylenol-a', ja: 'タイレノールA', ko: '타이레놀A', use: 'head', src: 'https://www.tylenol.jp/products-tylenol', maker: '타이레놀 일본 공식', per: '1정', parts: [['アセトアミノフェン', '아세트아미노펜', '300mg']] },
+  { id: 'loxonin-s', ja: 'ロキソニンS', ko: '로키소닌S', use: 'head', src: 'https://www.daiichisankyo-hc.co.jp/products/details/loxonin-s/', maker: '다이이치산쿄헬스케어', per: '1정', parts: [['ロキソプロフェンナトリウム水和物', '록소프로펜나트륨수화물', '68.1mg']] },
+];
