@@ -11,7 +11,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env: { HAS_KEY: "${{ secrets.GENRANK_API_KEY != '' }}" }
     steps:
+      # 저장소 비밀값에 키가 없으면 아무것도 바꾸지 않고 멈춘다.
+      - run: '[ "$HAS_KEY" = true ] || { echo "GENRANK_API_KEY 비밀값이 없습니다"; exit 1; }'
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
